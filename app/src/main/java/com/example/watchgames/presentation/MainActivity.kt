@@ -21,22 +21,32 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.example.watchgames.R
+import com.example.watchgames.presentation.auth.LoginViewModel
 import com.example.watchgames.presentation.theme.WatchGamesTheme
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val loginViewModel: LoginViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             WatchGamesTheme {
-                MainMenuScreen()
+                MainMenuScreen(onLogout = { handleLogout() })
             }
         }
+    }
+
+    private fun handleLogout() {
+        loginViewModel.logout()
+        startActivity(Intent(this, LoginActivity::class.java))
+        finish()
     }
 }
 
 @Composable
-private fun MainMenuScreen() {
+private fun MainMenuScreen(onLogout: () -> Unit) {
     val context = LocalContext.current
     AppScaffold {
         val listState = rememberTransformingLazyColumnState()
@@ -65,6 +75,14 @@ private fun MainMenuScreen() {
                         }
                     ) {
                         Text(text = stringResource(R.string.play_flappy_bird))
+                    }
+                }
+                item {
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = onLogout
+                    ) {
+                        Text(text = stringResource(R.string.logout_button))
                     }
                 }
             }
