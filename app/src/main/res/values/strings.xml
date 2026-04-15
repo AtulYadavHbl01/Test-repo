@@ -4,4 +4,11 @@
     <string name="play_flappy_bird">Flappy Bird</string>
     <string name="tap_to_start">Tap to start\nTilt wrist to fly</string>
     <string name="game_over_message">Game Over\nScore: %1$d\n\nTap to retry</string>
+    <string name="sign_in_title">Sign In</string>
+    <string name="demo_credentials_label">Demo credentials</string>
+    <string name="demo_username_display">User: demo</string>
+    <string name="demo_password_display">Pass: 1234</string>
+    <string name="sign_in_button">Sign In</string>
+    <string name="invalid_credentials_error">Invalid credentials</string>
+    <string name="logout_button">Log Out</string>
 </resources>
