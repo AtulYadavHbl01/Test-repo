@@ -30,7 +30,7 @@ private val ColorBackground = Color(0xFF0D1B2A)
 private val ColorBird = Color(0xFFFFD60A)
 private val ColorPipe = Color(0xFF2DC653)
 private val ColorPipeEdge = Color(0xFF1E8C3A)
-private val ColorScore = Color.White
+private val ColorScore = Color.Red
 private val ColorOverlayBg = Color(0xCC000000)
 
 @Composable
